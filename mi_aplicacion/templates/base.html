@@ -36,8 +36,13 @@
       {% endfor %}
     {% endif %}
   </div>
-  <div class="w3-third w3-container">
-    {{ user.username }}
+  <div class="w3-third w3-container d-flex justify-content-end align-items-center gap-2">
+    {% if user.is_authenticated %}
+      <span>{{ user.username }}</span>
+      <a class="btn btn-light btn-sm" href="/admin/logout/">Salir</a>
+    {% else %}
+      <a class="btn btn-light btn-sm" href="/admin/login/">Log in</a>
+    {% endif %}
   </div>
 </div>
 
